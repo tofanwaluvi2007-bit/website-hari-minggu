@@ -1,0 +1,753 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Asia Toserba</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css" />
+
+    <!-- Bootstrap CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <!-- AOS (Animate on Scroll) -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+  </head>
+
+  <body>
+    <style>
+      .container {
+        max-width: 1000px;
+        margin: 50px auto; /* membuat posisi ke tengah */
+        display: flex;
+        align-items: center;
+        gap: 40px;
+        background: #fff;
+        padding: 30px;
+        border-radius: 10px;
+      }
+
+      .image img {
+        width: 450px;
+        border-radius: 10px;
+      }
+
+      .text {
+        flex: 1;
+        line-height: 1.6;
+        color: #333;
+      }
+      /* bagian shadow dan rounded */
+      body {
+        font-family: "Poppins", sans-serif;
+        background: #f5f5f5;
+      }
+
+      /* Section */
+      .experience {
+        text-align: center;
+        padding: 60px 20px;
+      }
+
+      .experience h2 {
+        font-size: 28px;
+        margin-bottom: 50px;
+      }
+
+      /* Grid */
+      .card-container {
+        max-width: 1100px;
+        margin: auto;
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 30px;
+      }
+
+      /* Card */
+      .card {
+        background: #fff;
+        padding: 40px;
+        border-radius: 22px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+        transition: all 0.35s ease;
+        position: relative;
+        text-align: left;
+      }
+
+      /* Hover effect */
+      .card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 18px 40px rgba(0, 0, 0, 0.15);
+      }
+
+      /* Logo */
+      .logo {
+        width: 85px;
+        margin-bottom: 20px;
+      }
+
+      /* Judul */
+      .card h3 {
+        font-size: 20px;
+        margin-bottom: 10px;
+      }
+
+      /* Text */
+      .card p {
+        font-size: 14px;
+        color: #555;
+        line-height: 1.6;
+      }
+
+      /* Arrow */
+      .arrow {
+        position: absolute;
+        right: 25px;
+        bottom: 20px;
+        font-size: 28px;
+        color: #333;
+        transition: 0.3s;
+      }
+
+      .card:hover .arrow {
+        transform: translateX(6px);
+      }
+
+      /* Responsive HP */
+      @media (max-width: 768px) {
+        .card-container {
+          grid-template-columns: 1fr;
+        }
+      }
+      /* ================= NAVBAR ================= */
+
+      .navbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 15px 40px;
+        background: white;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+      }
+
+      .navbar .logo {
+        width: 120px;
+      }
+
+      .menu {
+        display: flex;
+        list-style: none;
+        gap: 25px;
+      }
+
+      .menu li a {
+        text-decoration: none;
+        color: #333;
+        font-weight: 500;
+      }
+
+      .hamburger {
+        display: none;
+        font-size: 28px;
+        border: none;
+        background: none;
+        cursor: pointer;
+      }
+
+      /* ================= DROPDOWN ================= */
+
+      .dropdown {
+        position: relative;
+      }
+
+      .dropdown-menu {
+        display: none;
+        position: absolute;
+        top: 30px;
+        left: 0;
+        background: white;
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        border-radius: 10px;
+        padding: 10px;
+      }
+
+      .dropdown-menu li {
+        list-style: none;
+      }
+
+      .dropdown-menu a {
+        display: block;
+        padding: 8px 15px;
+      }
+
+      /* ================= RESPONSIVE ================= */
+
+      /* Tablet */
+      @media (max-width: 992px) {
+        .container {
+          flex-direction: column;
+          text-align: center;
+        }
+
+        .image img {
+          width: 100%;
+        }
+      }
+
+      /* HP */
+      @media (max-width: 768px) {
+        .hamburger {
+          display: block;
+        }
+
+        .menu {
+          position: absolute;
+          top: 70px;
+          right: 0;
+          background: white;
+          width: 250px;
+          flex-direction: column;
+          padding: 20px;
+          box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+          transform: translateX(100%);
+          transition: 0.3s;
+        }
+
+        .menu.active {
+          transform: translateX(0);
+        }
+
+        .menu li {
+          margin-bottom: 15px;
+        }
+
+        .card-container {
+          grid-template-columns: 1fr;
+        }
+      }
+
+    /* ================= HEADER BERITA ================= */
+
+.lowongan-header {
+  background-image: url("img/lowongan.avif");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  height: 300px; /* desktop */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+
+  position: relative;
+}
+
+/* Overlay */
+.lowongan-header::before {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.4);
+  top: 0;
+  left: 0;
+}
+
+/* Text */
+.lowongan-header h1 {
+  color: white;
+  font-size: 40px;
+  font-weight: bold;
+  position: relative;
+  z-index: 1;
+}
+
+/* ================= RESPONSIVE ================= */
+
+/* Tablet */
+@media (max-width: 992px) {
+  .lowongan-header {
+    height: 250px;
+  }
+
+  .lowongan-header h1 {
+    font-size: 32px;
+  }
+}
+
+/* HP */
+@media (max-width: 576px) {
+  .lowongan-header {
+    height: 200px;
+    padding: 0 10px;
+  }
+
+  .lowongan-header h1 {
+    font-size: 24px;
+  }
+}
+.lowongan-header h1 {
+  letter-spacing: 1px;
+  text-shadow: 0 3px 10px rgba(0,0,0,0.4);
+}
+      /* Container */
+    /* ================= GALLERY BERITA ================= */
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr); /* desktop */
+  gap: 20px;
+  padding: 40px;
+}
+
+/* Gambar */
+.img-item {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  cursor: pointer;
+  border-radius: 15px;
+  transition: 0.3s;
+}
+
+/* Hover */
+.img-item:hover {
+  transform: scale(1.05);
+  filter: brightness(80%);
+}
+
+/* Klik efek */
+.img-item:active {
+  transform: scale(0.95);
+}
+
+      /* Gambar dalam modal */
+      .modal img {
+        display: block;
+        margin: auto;
+        max-width: 80%;
+        max-height: 80%;
+        border-radius: 10px;
+        animation: zoomIn 0.3s ease;
+      }
+
+      /* Animasi saat dibuka */
+      @keyframes zoomIn {
+        from {
+          transform: scale(0.5);
+          opacity: 0;
+        }
+        to {
+          transform: scale(1);
+          opacity: 1;
+        }
+      }
+      .img-item:active {
+        transform: scale(0.95);
+      }
+      /* bagian foto danger */
+      /* ================= BANNER IMAGE ================= */
+
+.banner-img {
+  width: 100%;
+  overflow: hidden;
+}
+
+.banner-img img {
+  width: 100%;
+  height: 350px; /* desktop */
+  object-fit: cover;
+  display: block;
+}
+
+/* 📲 Tablet */
+@media (max-width: 992px) {
+  .banner-img img {
+    height: 250px;
+  }
+}
+
+/* 📱 HP */
+@media (max-width: 576px) {
+  .banner-img img {
+    height: 180px;
+  }
+}
+.banner-img img {
+  transition: 0.4s;
+}
+
+.banner-img img:hover {
+  transform: scale(1.05);
+} 
+/* AKHIR */
+.banner-img {
+  position: relative;
+}
+
+.banner-img::after {
+  content: "TETAP WASPADA DI AREA SEKITAR!";
+  position: absolute;
+  bottom: 20px;
+  left: 20px;
+  color: white;
+  font-size: 24px;
+  font-weight: bold;
+}
+/* AKHIR */
+      /* bagian css rounded dan dibagian cara masuk */
+      .steps {
+        text-align: center;
+        padding: 60px 20px;
+      }
+
+      .steps h2 {
+        margin-bottom: 50px;
+      }
+
+      /* Container */
+      .steps-container {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        position: relative;
+        max-width: 1000px;
+        margin: auto;
+      }
+
+      /* Garis penghubung */
+      .steps-container::before {
+        content: "";
+        position: absolute;
+        top: 50px;
+        left: 5%;
+        width: 90%;
+        height: 4px;
+        background: #ddd;
+        z-index: 0;
+      }
+
+      /* Step */
+      .step {
+        position: relative;
+        text-align: center;
+        z-index: 1;
+        opacity: 0;
+        transform: translateY(30px);
+        animation: fadeUp 0.6s forwards;
+      }
+
+      /* Delay animasi */
+      .step:nth-child(1) {
+        animation-delay: 0.2s;
+      }
+      .step:nth-child(2) {
+        animation-delay: 0.4s;
+      }
+      .step:nth-child(3) {
+        animation-delay: 0.6s;
+      }
+      .step:nth-child(4) {
+        animation-delay: 0.8s;
+      }
+      .step:nth-child(5) {
+        animation-delay: 1s;
+      }
+
+      /* Circle */
+      .circle {
+        width: 100px;
+        height: 100px;
+        border-radius: 50%;
+        background: white;
+        border: 3px solid #ddd;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 30px;
+        transition: 0.3s;
+      }
+
+      /* Hover efek */
+      .circle:hover {
+        transform: scale(1.15);
+        background: #ff4d4d;
+        color: white;
+        border-color: #ff4d4d;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+      }
+
+      /* Text */
+      .step p {
+        margin-top: 15px;
+        font-size: 14px;
+      }
+
+      /* Animasi */
+      @keyframes fadeUp {
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* Responsive */
+      @media (max-width: 768px) {
+        .steps-container {
+          flex-direction: column;
+          gap: 40px;
+        }
+
+        .steps-container::before {
+          width: 4px;
+          height: 100%;
+          left: 50%;
+          top: 0;
+        }
+      }
+      /* BAGIAN POSISI HP,IPAD , KOMPUTER */
+      /* Tablet */
+@media (max-width: 992px) {
+  .gallery {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* HP */
+@media (max-width: 576px) {
+  .gallery {
+    grid-template-columns: 1fr;
+    padding: 20px;
+  }
+
+  .img-item {
+    height: 200px;
+  }
+}
+
+/* EFEK */
+.img-item {
+  box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+
+.img-item:hover {
+  transform: scale(1.05);
+  box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+}
+.dropdown-menu {
+  display: none;
+}
+
+.dropdown-menu.show {
+  display: block;
+}
+    </style>
+<!-- ================= NAVBAR ================= -->
+    <header>
+      <div class="navbar">
+        <a href="index.html">
+          <img src="img/logo asia.avif" class="logo" alt="Logo Asia Toserba" />
+        </a>
+
+        <button class="hamburger">
+          <i class="bi bi-list"></i>
+        </button>
+
+        <ul class="menu">
+          <li><a href="index.html">Home</a></li>
+
+          <li class="dropdown">
+            <a href="#" id="menuCabang">Cabang</a>
+
+            <ul class="dropdown-menu" id="dropdownCabang">
+              <li><a href="#">Halaman Utama</a></li>
+              <li><a href="#">Plaza Asia Tasikmalaya</a></li>
+              <li><a href="#">Plaza Asia Sumedang</a></li>
+              <li><a href="#">Asia Toserba Garut</a></li>
+              <li><a href="#">Asia Toserba Cirebon</a></li>
+              <li><a href="#">Asia Toserba Cihideung</a></li>
+            </ul>
+          </li>
+
+          <li><a href="event.html">Event</a></li>
+          <li><a href="fasilitas.html">Fasilitas</a></li>
+          <li><a href="foodcourt.html">Food Court</a></li>
+          <li><a href="tentangkami.html">Tentang Kami</a></li>
+          <li><a href="berita.html">Berita</a></li>
+          <li><a href="kontak.html">Kontak</a></li>
+        </ul>
+      </div>
+    </header>
+
+    <!-- banner fasilitas -->
+    <section class="lowongan-header">
+      <h1 class="fw-bold">Berita</h1>
+    </section>
+    <div class="gallery">
+      <img
+        src="img/infolowongan.avif"
+        class="img-item"
+        onclick="openModal(this)"
+      />
+      <img src="img/info.avif" class="img-item" onclick="openModal(this)" />
+    </div>
+    <!-- peringatan -->
+    <section class="banner-img">
+      <img src="img/danger.avif" alt="peringatan" />
+    </section>
+
+    <!-- Modal -->
+    <div id="modal" class="modal" onclick="closeModal()">
+      <img id="modal-img" />
+    </div>
+    <!-- Tutorial cara masuk ke asia -->
+    <section class="steps">
+      <h2>Cara Bergabung dengan Kami</h2>
+
+      <div class="steps-container">
+        <div class="step">
+          <div class="circle"><i class="fa-solid fa-file-lines"></i></div>
+          <p>Kirim Lamaran kerja</p>
+        </div>
+
+        <div class="step">
+          <div class="circle"><i class="fa-solid fa-user"></i></div>
+          <p>Interview HR</p>
+        </div>
+
+        <div class="step">
+          <div class="circle"><i class="fa-solid fa-users"></i></div>
+          <p>Wawancara User</p>
+        </div>
+
+        <div class="step">
+          <div class="circle"><i class="fa-solid fa-clipboard-check"></i></div>
+          <p>Tes Asesmen</p>
+        </div>
+
+        <div class="step">
+          <div class="circle"><i class="fa-solid fa-handshake"></i></div>
+          <p>Tahap Job Offer</p>
+        </div>
+      </div>
+    </section>
+    <!-- ================= LOCATION ================= -->
+    <section class="location-section">
+      <div class="location-container">
+        <!-- MAP -->
+        <div class="map-box">
+          <iframe
+            src="https://www.google.com/maps?q=Asia%20Toserba%20Cihideung%20Tasikmalaya&output=embed"
+            width="100%"
+            height="350"
+            style="border: 0"
+            loading="lazy"
+          >
+          </iframe>
+        </div>
+
+        <!-- INFO TOKO -->
+        <div class="info-box">
+          <h2>Asia Toserba Cihideung Tasikmalaya</h2>
+
+          <p class="desc">
+            Toko kebutuhan sehari-hari dengan produk lengkap dan harga
+            terjangkau.
+          </p>
+
+          <div class="info-item">
+            <i class="fa-solid fa-location-dot"></i>
+            <p>
+              Jl. HZ. Mustofa No.79, Yudanagara, Kec. Cihideung, Kab.
+              Tasikmalaya, Jawa Barat 46113
+            </p>
+          </div>
+
+          <div class="info-item">
+            <i class="fa-solid fa-phone"></i>
+            <p>(0265) 123456</p>
+          </div>
+
+          <div class="info-item">
+            <i class="fa-brands fa-whatsapp"></i>
+            <p>0812 2400 9958</p>
+          </div>
+
+          <div class="info-item">
+            <i class="fa-regular fa-clock"></i>
+            <p>08.00 - 21.00 WIB</p>
+          </div>
+
+          <a href="https://maps.google.com" target="_blank" class="maps-btn">
+            Lihat di Google Maps
+          </a>
+
+           <!-- media sosial -->
+          <div class="social-media">
+            <a href="https://instagram.com/username_kamu" target="_blank">
+              <i class="bi bi-instagram"></i>
+            </a>
+
+            <a href="https://facebook.com/username_kamu" target="_blank">
+              <i class="bi bi-facebook"></i>
+            </a>
+        </div>
+      </div>
+    </section>
+
+    <script>
+      function openModal(img) {
+        const modal = document.getElementById("modal");
+        const modalImg = document.getElementById("modal-img");
+
+        modal.style.display = "block";
+        modalImg.src = img.src;
+      }
+
+      function closeModal() {
+        document.getElementById("modal").style.display = "none";
+      }
+    </script>
+   <script>
+const hamburger = document.querySelector(".hamburger");
+const menu = document.querySelector(".menu");
+const links = document.querySelectorAll(".menu a");
+const menuCabang = document.getElementById("menuCabang");
+const dropdown = document.getElementById("dropdownCabang");
+
+// hamburger klik
+hamburger.addEventListener("click", () => {
+  menu.classList.toggle("active");
+});
+
+// klik menu auto tutup
+links.forEach(link => {
+  link.addEventListener("click", () => {
+    menu.classList.remove("active");
+  });
+});
+
+// dropdown cabang
+menuCabang.addEventListener("click", function(e) {
+  e.preventDefault();
+  dropdown.classList.toggle("show");
+});
+</script>
+  </body>
+</html>

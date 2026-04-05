@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Asia Toserba</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css" />
+
+    <!-- ICON -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
+    />
+  </head>
+  <style>
+    /* Container */
+    .gallery {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      margin: 40px;
+    }
+
+    /* Gambar */
+    .img-item {
+      width: 300px;
+      height: 200px;
+      object-fit: cover;
+      cursor: pointer;
+      border-radius: 10px;
+      transition: 0.3s;
+    }
+
+    /* Efek hover */
+    .img-item:hover {
+      transform: scale(1.05);
+      filter: brightness(80%);
+    }
+
+    /* Modal (zoom) */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 999;
+      padding-top: 50px;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.8);
+    }
+
+    /* Gambar dalam modal */
+    .modal img {
+      display: block;
+      margin: auto;
+      max-width: 80%;
+      max-height: 80%;
+      border-radius: 10px;
+      animation: zoomIn 0.3s ease;
+    }
+
+    /* Animasi saat dibuka */
+    @keyframes zoomIn {
+      from {
+        transform: scale(0.5);
+        opacity: 0;
+      }
+      to {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+    /* distance area */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr); /* default desktop */
+      gap: 15px;
+      padding: 20px;
+    }
+
+    /* Gambar */
+    .img-item {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    /* Hover */
+    .img-item:hover {
+      transform: scale(1.05);
+      filter: brightness(80%);
+    }
+
+    /* 📱 HP */
+    @media (max-width: 576px) {
+      .gallery {
+        grid-template-columns: 1fr; /* 1 kolom */
+      }
+    }
+
+    /* 📲 Tablet / iPad */
+    @media (min-width: 577px) and (max-width: 992px) {
+      .gallery {
+        grid-template-columns: repeat(2, 1fr); /* 2 kolom */
+      }
+    }
+
+    /* 💻 Desktop */
+    @media (min-width: 993px) {
+      .gallery {
+        grid-template-columns: repeat(3, 1fr); /* 3 kolom */
+      }
+    }
+    /* bagian img */
+    .banner-img {
+      width: 100%;
+      overflow: hidden;
+    }
+
+    /* Default (desktop) */
+    .banner-img img {
+      width: 100%;
+      height: 400px; /* tinggi banner desktop */
+      object-fit: cover;
+      display: block;
+    }
+
+    /* 📲 Tablet / iPad */
+    @media (max-width: 992px) {
+      .banner-img img {
+        height: 300px;
+      }
+    }
+
+    /* 📱 HP */
+    @media (max-width: 576px) {
+      .banner-img img {
+        height: 200px;
+      }
+    }
+  </style>
+  <body>
+    <!-- ================= NAVBAR ================= -->
+    <header>
+      <div class="navbar">
+        <a href="index.html">
+          <img src="img/logo asia.avif" class="logo" alt="Logo Asia Toserba" />
+        </a>
+
+        <button class="hamburger">
+          <i class="bi bi-list"></i>
+        </button>
+
+        <ul class="menu">
+          <li><a href="index.html">Home</a></li>
+
+          <li class="dropdown">
+            <a href="#" id="menuCabang">Cabang</a>
+
+            <ul class="dropdown-menu" id="dropdownCabang">
+              <li><a href="#">Halaman Utama</a></li>
+              <li><a href="#">Plaza Asia Tasikmalaya</a></li>
+              <li><a href="#">Plaza Asia Sumedang</a></li>
+              <li><a href="#">Asia Toserba Garut</a></li>
+              <li><a href="#">Asia Toserba Cirebon</a></li>
+              <li><a href="#">Asia Toserba Cihideung</a></li>
+            </ul>
+          </li>
+
+          <li><a href="event.html">Event</a></li>
+          <li><a href="fasilitas.html">Fasilitas</a></li>
+          <li><a href="foodcourt.html">Food Court</a></li>
+          <li><a href="tentangkami.html">Tentang Kami</a></li>
+          <li><a href="berita.html">Berita</a></li>
+          <li><a href="kontak.html">Kontak</a></li>
+        </ul>
+      </div>
+    </header>
+
+    <!-- ================= BANNER ================= -->
+    <section class="slider">
+      <button class="prev">&#10094;</button>
+
+      <div class="slides">
+        <img src="img/FASION ASIA.avif" class="slide" alt="Fashion Asia" />
+        <img src="img/latar 23.jpg" class="slide" alt="Supermarket Banner" />
+        <img src="img/latar 22.jpg" class="slide" alt="Shopping Banner" />
+      </div>
+
+      <button class="next">&#10095;</button>
+    </section>
+    <!-- ================= PROMO ================= -->
+    <section class="promo">
+      <h1>Promo Asia Cihideung</h1>
+      <p>Ikuti Instagram kami untuk mendapatkan informasi terbaru</p>
+
+      <div class="promo-box">
+        <img src="img/promo.webp" alt="Promo 1" />
+        <img src="img/produk diskon.jpg" alt="Promo 2" />
+        <img src="img/promoproduk11.jpg" alt="Promo 3" />
+        <img src="img/foto 1.jpg" alt="Promo 4" />
+        <img src="img/foto 2.jpg" alt="Promo 5" />
+        <img src="img/foto 3.jpg" alt="Promo 6" />
+      </div>
+    </section>
+    <div class="gallery">
+      <img src="img/promo.webp" class="img-item" onclick="openModal(this)" />
+      <img src="img/promo1.avif" class="img-item" onclick="openModal(this)" />
+      <img src="img/promo2.avif" class="img-item" onclick="openModal(this)" />
+      <img src="img/promo3.avif" class="img-item" onclick="openModal(this)" />
+      <img src="img/promo4.avif" class="img-item" onclick="openModal(this)" />
+      <img src="img/promo3.avif" class="img-item" onclick="openModal(this)" />
+    </div>
+    <!-- tutup promo -->
+    <!-- Modal -->
+    <div id="modal" class="modal" onclick="closeModal()">
+      <img id="modal-img" />
+    </div>
+    <!-- ================= MEMBER ================= -->
+    <section class="member">
+      <div class="member-container">
+        <div class="member-img">
+          <img src="img/fotomember.png" alt="Member Asia Toserba" />
+        </div>
+
+        <div class="member-text">
+          <h2>Member Asia</h2>
+
+          <p>
+            Segera daftar jadi member Asia Toserba Cihideung dan nikmati promo
+            eksklusif, diskon spesial, serta berbagai keuntungan belanja menarik
+            lainnya.
+          </p>
+        </div>
+      </div>
+    </section>
+    <!-- img -->
+    <section class="banner-img">
+      <img src="img/sopping.avif" alt="peringatan" />
+    </section>
+    <!-- ================= VIDEO ================= -->
+    <section class="hero">
+      <img src="img/sayurkiri.png" class="hero-img left" alt="Sayur kiri" />
+
+      <div class="video-box">
+        <video controls>
+          <source src="video/toserba.mp4" type="video/mp4" />
+          Browser anda tidak mendukung video.
+        </video>
+      </div>
+
+      <img src="img/sayur2.png" class="hero-img right" alt="Sayur kanan" />
+    </section>
+
+    <!-- ================= LOCATION ================= -->
+    <section class="location-section">
+      <div class="location-container">
+        <!-- MAP -->
+        <div class="map-box">
+          <iframe
+            src="https://www.google.com/maps?q=Asia%20Toserba%20Cihideung%20Tasikmalaya&output=embed"
+            width="100%"
+            height="350"
+            style="border: 0"
+            loading="lazy"
+          >
+          </iframe>
+        </div>
+
+        <!-- INFO TOKO -->
+        <div class="info-box">
+          <h2>Asia Toserba Cihideung Tasikmalaya</h2>
+
+          <p class="desc">
+            Toko kebutuhan sehari-hari dengan produk lengkap dan harga
+            terjangkau.
+          </p>
+          <div class="info-item">
+            <i class="fa-solid fa-location-dot"></i>
+            <p>
+              Jl. HZ. Mustofa No.79, Yudanagara, Kec. Cihideung, Kab.
+              Tasikmalaya, Jawa Barat 46113
+            </p>
+          </div>
+
+          <div class="info-item">
+            <i class="fa-solid fa-phone"></i>
+            <p>(0265) 123456</p>
+          </div>
+
+          <div class="info-item">
+            <i class="fa-brands fa-whatsapp"></i>
+            <p>0812 2400 9958</p>
+          </div>
+
+          <div class="info-item">
+            <i class="fa-regular fa-clock"></i>
+            <p>08.00 - 21.00 WIB</p>
+          </div>
+
+          <a href="https://maps.google.com" target="_blank" class="maps-btn">
+            Lihat di Google Maps
+          </a>
+
+          <div class="social-media">
+            <a href="https://instagram.com/username_kamu" target="_blank">
+              <i class="bi bi-instagram"></i>
+            </a>
+
+            <a href="https://facebook.com/username_kamu" target="_blank">
+              <i class="bi bi-facebook"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- DAERAH SLIDE CARAULSEL -->
+    <script>
+      const promoBox = document.querySelector(".promo-box");
+
+      let scrollAmount = 0;
+
+      function autoSlide() {
+        if (window.innerWidth <= 880) {
+          scrollAmount += 500;
+
+          if (scrollAmount >= promoBox.scrollWidth - promoBox.clientWidth) {
+            scrollAmount = 0;
+          }
+
+          promoBox.scrollTo({
+            left: scrollAmount,
+            behavior: "smooth",
+          });
+        }
+      }
+
+      setInterval(autoSlide, 3000);
+    </script>
+    <script>
+      let index = 0;
+      const slides = document.querySelector(".slides");
+      const totalSlides = document.querySelectorAll(".slide").length;
+
+      function showSlide() {
+        slides.style.transform = "translateX(" + -index * 100 + "%)";
+      }
+
+      document.querySelector(".next").onclick = () => {
+        index++;
+        if (index >= totalSlides) index = 0;
+        showSlide();
+      };
+
+      document.querySelector(".prev").onclick = () => {
+        index--;
+        if (index < 0) index = totalSlides - 1;
+        showSlide();
+      };
+
+      // Auto slide every 4 seconds
+      setInterval(() => {
+        index++;
+        if (index >= totalSlides) index = 0;
+        showSlide();
+      }, 4000);
+    </script>
+    <!-- js navbar ketika di klik -->
+    <script>
+      const hamburger = document.querySelector(".hamburger");
+      const menu = document.querySelector(".menu");
+
+      hamburger.onclick = function () {
+        menu.classList.toggle("show");
+      };
+    </script>
+    <!-- tutup js navbar ketika di klik -->
+    <!-- tampilan cabang -->
+    <script>
+      document.getElementById("menuCabang").onclick = function (e) {
+        e.preventDefault();
+
+        let menu = document.getElementById("dropdownCabang");
+
+        if (menu.style.display === "block") {
+          menu.style.display = "none";
+        } else {
+          menu.style.display = "block";
+        }
+      };
+    </script>
+    <script>
+      function openModal(img) {
+        const modal = document.getElementById("modal");
+        const modalImg = document.getElementById("modal-img");
+
+        modal.style.display = "block";
+        modalImg.src = img.src;
+      }
+
+      function closeModal() {
+        document.getElementById("modal").style.display = "none";
+      }
+    </script>
+    <!-- tutup tampilan cabang -->
+  </body>
+</html>

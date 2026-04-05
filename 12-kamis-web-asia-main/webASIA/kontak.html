@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Asia Toserba</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css" />
+
+    <!-- ICON -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+    <!-- AOS CSS -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css"
+    />
+  </head>
+<style>
+  /* Default desktop */
+.menu {
+  display: flex;
+  list-style: none;
+}
+
+/* HP */
+@media (max-width: 768px) {
+  .menu {
+    display: none;
+    flex-direction: column;
+    background: white;
+    position: absolute;
+    top: 70px;
+    right: 0;
+    width: 200px;
+    padding: 20px;
+  }
+
+  .menu.active {
+    display: flex;
+  }
+
+  .hamburger {
+    display: block;
+    font-size: 25px;
+    cursor: pointer;
+  }
+}
+
+/* Desktop */
+@media (min-width: 769px) {
+  .hamburger {
+    display: none;
+  }
+}
+</style>
+  <body>
+    <!-- ================= NAVBAR ================= -->
+    <header>
+      <div class="navbar">
+        <a href="index.html">
+          <img src="img/logo asia.avif" class="logo" alt="Logo Asia Toserba" />
+        </a>
+
+        <button class="hamburger">
+          <i class="bi bi-list"></i>
+        </button>
+
+        <ul class="menu">
+          <li><a href="index.html">Home</a></li>
+
+          <li class="dropdown">
+            <a href="#" id="menuCabang">Cabang</a>
+
+            <ul class="dropdown-menu" id="dropdownCabang">
+              <li><a href="#">Halaman Utama</a></li>
+              <li><a href="#">Plaza Asia Tasikmalaya</a></li>
+              <li><a href="#">Plaza Asia Sumedang</a></li>
+              <li><a href="#">Asia Toserba Garut</a></li>
+              <li><a href="#">Asia Toserba Cirebon</a></li>
+              <li><a href="#">Asia Toserba Cihideung</a></li>
+            </ul>
+          </li>
+
+          <li><a href="event.html">Event</a></li>
+          <li><a href="fasilitas.html">Fasilitas</a></li>
+          <li><a href="foodcourt.html">Food Court</a></li>
+          <li><a href="tentangkami.html">Tentang Kami</a></li>
+          <li><a href="berita.html">Berita</a></li>
+          <li><a href="kontak.html">Kontak</a></li>
+        </ul>
+      </div>
+    </header>
+    <!-- HEADER KONTAK -->
+    <section
+      class="kontak-header"
+      data-aos="fade-down"
+      data-aos-duration="1200"
+    >
+      <h1>Kontak Kami</h1>
+    </section>
+    <!-- KONTAK ASIA -->
+    <section class="kontak-section">
+      <div class="kontak-container">
+        <!-- CARD 1 -->
+        <div class="kontak-card" data-aos="fade-up">
+          <img src="img/plazatasik.avif" alt="Plaza Asia Tasikmalaya" />
+          <div class="kontak-info">
+            <h2>Plaza Asia Tasikmalaya</h2>
+            <h4>Alamat</h4>
+            <p>
+              Jl. HZ. Mustofa No.325, Tugujaya, Kec. Cihideung, Kab.
+              Tasikmalaya, Jawa Barat
+            </p>
+
+            <h4>Kontak</h4>
+            <p>WA 0812 2006 8147</p>
+            <p>WA 0822 1874 4700</p>
+
+            <h4>Jam Buka</h4>
+            <p>09.30am - 09.30pm</p>
+
+            <div class="sosial">
+              <a
+                href="https://instagram.com/plazaasiatasikmalaya"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <i class="fa-brands fa-instagram"></i>
+              </a>
+              <a
+                href="https://facebook.com/plazaasiatasikmalaya"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <i class="fa-brands fa-facebook"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- CARD 2 -->
+        <div class="kontak-card" data-aos="fade-up" data-aos-delay="200">
+          <img src="img/asia sumedang.jpg" alt="Plaza Asia Sumedang" />
+          <div class="kontak-info">
+            <h2>Plaza Asia Sumedang</h2>
+            <h4>Alamat</h4>
+            <p>Jl. Mayor Abdurahman No.225, Kotakaler, Kec. Sumedang Utara</p>
+
+            <h4>Kontak</h4>
+            <p>Telp (0261) 2401025</p>
+            <p>WA 0821 1665 9682</p>
+
+            <h4>Jam Buka</h4>
+            <p>09.00am - 09.00pm</p>
+
+            <div class="sosial">
+              <a
+                href="https://instagram.com/plazaasiasumedang"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <i class="fa-brands fa-instagram"></i>
+              </a>
+              <a
+                href="https://facebook.com/plazaasiasumedang"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <i class="fa-brands fa-facebook"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- CARD 3 -->
+        <div class="kontak-card" data-aos="fade-up" data-aos-delay="400">
+          <img src="img/cirebon.jpg" alt="Plaza Asia Cirebon" />
+          <div class="kontak-info">
+            <h2>Plaza Asia Cirebon</h2>
+            <h4>Alamat</h4>
+            <p>
+              Jl. Karanggetas No. 25-27, Panjunan, Kec. Lemahwungkuk, Kota
+              Cirebon, Jawa Barat 45112
+            </p>
+
+            <h4>Kontak</h4>
+            <p>Telp. (0231) 202820</p>
+            <p>WA 0812 2400 9958</p>
+
+            <h4>Jam Buka</h4>
+            <p>9.00am - 9.00pm</p>
+
+            <div class="sosial">
+              <a
+                href="https://instagram.com/plazaasiacirebon"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <i class="fa-brands fa-instagram"></i>
+              </a>
+              <a
+                href="https://facebook.com/plazaasiacirebon"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <i class="fa-brands fa-facebook"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- CARD 4 -->
+        <div class="kontak-card" data-aos="fade-up" data-aos-delay="600">
+          <img src="img/toserba tasik.avif" alt="Plaza Asia Toserba" />
+          <div class="kontak-info">
+            <h2>Plaza Asia Toserba</h2>
+            <h4>Alamat</h4>
+            <p>
+              Jl. HZ. Mustofa No. 79, Yudanagara, Kec. Cihideung, Kab.
+              Tasikmalaya, Jawa Barat 46113
+            </p>
+
+            <h4>Kontak</h4>
+            <p>WA 0822 1861 5440</p>
+
+            <h4>Jam Buka</h4>
+            <p>8.00am - 9.00pm</p>
+
+            <div class="sosial">
+              <a
+                href="https://instagram.com/plazaasiatoserba"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <i class="fa-brands fa-instagram"></i>
+              </a>
+              <a
+                href="https://facebook.com/plazaasiatoserba"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <i class="fa-brands fa-facebook"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- CARD 5 -->
+        <div class="kontak-card" data-aos="fade-up" data-aos-delay="800">
+          <img src="img/toserba garut.avif" alt="Plaza Asia Garut" />
+          <div class="kontak-info">
+            <h2>Plaza Asia Garut</h2>
+            <h4>Alamat</h4>
+            <p>Jl. A. Yani No. 162, Kec Ciwalen, Kec Garut Kota 44115</p>
+
+            <h4>Kontak</h4>
+            <p>WA 0813 8201 2427</p>
+
+            <h4>Jam Buka</h4>
+            <p>8.00am - 9.00pm</p>
+
+            <div class="sosial">
+              <a
+                href="https://instagram.com/plazaasiagarut"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <i class="fa-brands fa-instagram"></i>
+              </a>
+              <a
+                href="https://facebook.com/plazaasiagarut"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <i class="fa-brands fa-facebook"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+   
+    <section class="location-section">
+      <div class="location-container">
+        <!-- MAP -->
+        <div class="map-box">
+          <iframe
+            src="https://www.google.com/maps?q=Asia%20Toserba%20Cihideung%20Tasikmalaya&output=embed"
+            width="100%"
+            height="350"
+            style="border: 0"
+            loading="lazy"
+          >
+          </iframe>
+        </div>
+
+        <!-- INFO TOKO -->
+        <div class="info-box">
+          <h2>Asia Toserba Cihideung Tasikmalaya</h2>
+
+          <p class="desc">
+            Toko kebutuhan sehari-hari dengan produk lengkap dan harga
+            terjangkau.
+          </p>
+
+          <div class="info-item">
+            <i class="fa-solid fa-location-dot"></i>
+            <p>
+              Jl. HZ. Mustofa No.79, Yudanagara, Kec. Cihideung, Kab.
+              Tasikmalaya, Jawa Barat 46113
+            </p>
+          </div>
+
+          <div class="info-item">
+            <i class="fa-solid fa-phone"></i>
+            <p>(0265) 123456</p>
+          </div>
+
+          <div class="info-item">
+            <i class="fa-brands fa-whatsapp"></i>
+            <p>0812 2400 9958</p>
+          </div>
+
+          <div class="info-item">
+            <i class="fa-regular fa-clock"></i>
+            <p>08.00 - 21.00 WIB</p>
+          </div>
+
+          <a href="https://maps.google.com" target="_blank" class="maps-btn">
+            Lihat di Google Maps
+          </a>
+
+           <!-- media sosial -->
+         <div class="social-media">
+  <a href="https://instagram.com/username_kamu" target="_blank">
+    <i class="bi bi-instagram"></i>
+  </a>
+
+  <a href="https://facebook.com/username_kamu" target="_blank">
+    <i class="bi bi-facebook"></i>
+  </a>
+</div>
+      </div>
+    </section>
+    <!-- HAMBURGER NAVBAR -->
+    <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+     <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+     <script>
+      AOS.init({
+        duration: 1000,
+        once: true,
+      });
+    </script>
+    <script>
+      window.addEventListener("load", () => {
+        AOS.refresh();
+      });
+    </script>
+    
+    <script>
+      const hamburger = document.querySelector(".hamburger");
+      const menu = document.querySelector(".menu");
+
+      hamburger.addEventListener("click", function () {
+        menu.classList.toggle("active");
+      });
+    </script>
+  </body>
+</html>
